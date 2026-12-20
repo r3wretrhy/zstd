@@ -811,6 +811,10 @@ static int init_cLevel(void) {
                 DISPLAYLEVEL(2, "Ignore environment variable setting %s=%s: numeric value too large \n", ENV_CLEVEL, env);
                 return ZSTDCLI_CLEVEL_DEFAULT;
             } else if (*ptr == 0) {
+                if (absLevel > (unsigned)INT_MAX) {
+                    DISPLAYLEVEL(2, "Ignore environment variable setting %s=%s: numeric value too large \n", ENV_CLEVEL, env);
+                    return ZSTDCLI_CLEVEL_DEFAULT;
+                }
                 return sign * (int)absLevel;
         }   }
 
